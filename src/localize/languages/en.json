@@ -1,0 +1,62 @@
+{
+  "zhimi_humidifier_cb1": {
+    "mode": {
+      "auto": "Auto",
+      "silent": "Silent",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "led_brightness": {
+      "0": "Bright",
+      "1": "Dim",
+      "2": "Off",
+      "bright": "Bright",
+      "dim": "Dim",
+      "off": "Off"
+    },
+    "water_level": {
+      "liters": "L",
+      "percent": "%"
+    },
+    "depth": {
+      "liters": "L",
+      "percent": "%"
+    }
+  },
+  "zhimi_airfresh_va2": {
+    "mode": {
+      "off": "Off",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "auto": "Auto",
+      "silent": "Silent",
+      "interval": "Interval"
+    }
+  },
+  "zhimi_airpurifier_ma2": {
+    "mode": {
+      "auto": "Auto",
+      "silent": "Silent",
+      "favorite": "Favorite",
+      "idle": "Idle"
+    }
+  },
+  "deerma_humidifier_jsq": {
+    "mode": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "humidity": "Auto"
+    },
+    "water_tank_empty": {
+      "empty": "empty",
+      "filled": "filled"
+    }
+  },
+  "editor": {
+    "group": "Group",
+    "model": "Model",
+    "scale": "Scale"
+  }
+}

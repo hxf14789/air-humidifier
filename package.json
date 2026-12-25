@@ -1,0 +1,72 @@
+{
+  "name": "mini-humidifier",
+  "version": "v3.5.2",
+  "description": "humidifier card for Home Assistant Lovelace UI",
+  "keywords": [
+    "home-assistant",
+    "homeassistant",
+    "hass",
+    "automation",
+    "lovelace",
+    "humidifier",
+    "custom-cards"
+  ],
+  "main": "src/main.ts",
+  "module": "src/main.ts",
+  "repository": "git@github.com:artem-sedykh/mini-humidifier.git",
+  "author": "Artem Sedykh <anavrin72@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@open-wc/testing": "^5.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@web/dev-server-esbuild": "^2.0.1",
+    "@web/dev-server-rollup": "^1.0.1",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-playwright": "^1.0.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "rollup": "^4.68.9",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "tslib": "^2.9.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "v8-to-istanbul": "^9.3.0",
+    "vitest": "^5.0.2"
+  },
+  "scripts": {
+    "build": "npm run lint && npm run typecheck && npm run format:check && npm run check:docs && npm run check:options && npm run check:models && npm run check:version && npm run changelog -- --check && npm run test && npm run rollup && npm run check:bundle",
+    "rollup": "rollup -c",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:docs": "node scripts/check-docs-paths.mjs",
+    "check:options": "node scripts/check-docs-options.mjs",
+    "check:models": "node scripts/check-model-entities.mjs",
+    "check:version": "node scripts/check-readme-version.mjs",
+    "changelog": "node scripts/build-changelog.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:browser": "web-test-runner",
+    "bench": "node test/bench/cli.mjs",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+    "bench:coverage": "node test/bench/coverage.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "watch": "rollup -c --watch --environment BUILD:development",
+    "dev": "rollup -c --environment BUILD:development"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
