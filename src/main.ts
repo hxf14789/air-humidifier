@@ -164,6 +164,16 @@ class MiniHumidifier extends LitElement {
     let force = false;
     this._hass = hass;
 
+    // Follow the active Home Assistant theme (which itself can follow the
+    // operating system). Toggling classes directly on the host means a theme
+    // switch takes effect even when no entity state changed, since `set hass`
+    // does not request a Lit render on its own.
+    const darkMode = hass.themes?.darkMode;
+    if (typeof darkMode === 'boolean') {
+      this.classList.toggle('mh-dark', darkMode);
+      this.classList.toggle('mh-light', !darkMode);
+    }
+
     if (entity && (!this.humidifier || this.humidifier.changed(entity))) {
       this.entity = entity;
       this.humidifier = new HumidifierObject(hass, this.config, entity);

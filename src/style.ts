@@ -1,36 +1,70 @@
 import { css } from 'lit';
 
+/* Default palette for dark mode. Kept in one place so the HA-theme signal
+   (`hass.themes.darkMode`) and the OS preference (`prefers-color-scheme`)
+   resolve to the same surface, tile and text colors. Any explicit
+   `--mini-humidifier-*` or `--bubble-card-*` theme variable still wins. */
+const darkPalette = css`
+  --mh-surface-default: #2c2c2e;
+  --mh-tile-default: #3a3a3d;
+  --mh-tile-shadow-default: 0 2px 8px rgba(0, 0, 0, .35);
+  --mh-text-default: #f5f5f5;
+  --mh-icon-default: #9fb8d6;
+`;
+
 const style = css`
   :host {
     overflow: visible !important;
     display: block;
+    color-scheme: light;
     --mh-scale: var(--mini-humidifier-scale, 1);
     --mh-unit: calc(var(--mh-scale) * 40px);
     --mh-name-font-weight: var(--mini-humidifier-name-font-weight, 400);
     --mh-info-font-weight: var(--mini-humidifier-info-font-weight, 300);
     --mh-entity-info-left-offset: 8px;
+    --mh-surface-default: #e5e5e5;
+    --mh-tile-default: white;
+    --mh-tile-shadow-default: 0 2px 8px rgba(0, 0, 0, .04);
+    --mh-text-default: #000;
+    --mh-icon-default: #44739e;
     --mh-accent-color: var(--mini-humidifier-accent-color, var(--accent-color, #f39c12));
-    --mh-text-color: var(--mini-humidifier-base-color, var(--primary-text-color, #000));
+    --mh-text-color: var(--mini-humidifier-base-color, var(--primary-text-color, var(--mh-text-default)));
     --mh-active-color: var(--mh-accent-color);
-    --mh-button-color: var(--mini-humidifier-button-color, var(--paper-item-icon-color, #44739e));
+    --mh-button-color:
+      var(--mini-humidifier-button-color,
+        var(--paper-item-icon-color, var(--mh-icon-default)));
     --mh-icon-color:
       var(--mini-humidifier-icon-color,
         var(--mini-humidifier-base-color,
-          var(--paper-item-icon-color, #44739e)));
+          var(--paper-item-icon-color, var(--mh-icon-default))));
     --mh-icon-active-color: var(--state-binary_sensor-active-color, #ffc107);
     --mh-info-opacity: 1;
     --mh-bg-opacity: var(--mini-humidifier-background-opacity, 1);
-    /* Bubble Card style card surface: a wide rounded corner and soft grey
-       background, both overridable from a Home Assistant theme. */
+    /* Bubble Card style card surface: a wide rounded corner and a grey
+       background matching a Bubble Card climate card (#e5e5e5 in light mode),
+       both overridable from a Home Assistant theme. */
     --mh-card-background:
       var(--mini-humidifier-background-color,
-        var(--bubble-card-background-color, #f0f0f2));
+        var(--bubble-card-background-color, var(--mh-surface-default)));
     --mh-border-radius:
       var(--mini-humidifier-border-radius, var(--bubble-card-border-radius, 28px));
     --mh-border-color: var(--mini-humidifier-border-color, transparent);
-    --mh-tile-background: var(--mini-humidifier-control-background, white);
-    --mh-tile-shadow: var(--mini-humidifier-control-shadow, 0 2px 8px rgba(0, 0, 0, .04));
+    --mh-tile-background: var(--mini-humidifier-control-background, var(--mh-tile-default));
+    --mh-tile-shadow:
+      var(--mini-humidifier-control-shadow, var(--mh-tile-shadow-default));
     color: var(--mh-text-color);
+  }
+  /* Home Assistant's theme is authoritative when it reports darkMode; the
+     media query is the fallback for systems where that flag is unavailable. */
+  :host(.mh-dark) {
+    color-scheme: dark;
+    ${darkPalette}
+  }
+  @media (prefers-color-scheme: dark) {
+    :host(:not(.mh-light)) {
+      color-scheme: dark;
+      ${darkPalette}
+    }
   }
   ha-card.--group {
     box-shadow: none;

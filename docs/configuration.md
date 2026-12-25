@@ -68,11 +68,13 @@ Any CSS color notation works: a color name, hexadecimal, `rgb`, `rgba`, `hsl`,
 | `mini-humidifier-accent-color` | `var(--accent-color)` | The accent color of UI elements |
 | `mini-humidifier-base-color` | `var(--primary-text-color)` and `var(--paper-item-icon-color)` | The color of base text |
 | `mini-humidifier-background-opacity` | `1` | Opacity of the background |
-| `mini-humidifier-background-color` | `var(--bubble-card-background-color, #f0f0f2)` | Card surface color, matching a Bubble Card climate card |
+| `mini-humidifier-background-color` | `var(--bubble-card-background-color, #e5e5e5)` | Card surface color, matching a Bubble Card climate card; falls back to `#2c2c2e` in dark mode |
 | `mini-humidifier-border-radius` | `var(--bubble-card-border-radius, 28px)` | Corner radius of the card |
 | `mini-humidifier-border-color` | `transparent` | Card border color |
 | `mini-humidifier-border-width` | `0px` | Card border width |
 | `mini-humidifier-box-shadow` | `none` | Shadow of the card itself |
-| `mini-humidifier-control-background` | `white` | Background of the icon and power button tiles |
-| `mini-humidifier-control-shadow` | `0 2px 8px rgba(0, 0, 0, .04)` | Shadow of the icon and power button tiles |
+| `mini-humidifier-control-background` | `white` (`#3a3a3d` in dark mode) | Background of the icon and power button tiles |
+| `mini-humidifier-control-shadow` | `0 2px 8px rgba(0, 0, 0, .04)` (`.35` in dark mode) | Shadow of the icon and power button tiles |
 | `mini-humidifier-scale` | `1` | Scale of the card |
+
+The card follows the Home Assistant theme's light/dark mode (`hass.themes.darkMode`), and falls back to the operating system's `prefers-color-scheme` when the theme does not report one. Explicit `--mini-humidifier-*` variables always take precedence.

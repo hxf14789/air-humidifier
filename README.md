@@ -5,8 +5,9 @@
 在保留原版控件布局与全部设备预设、模板能力的基础上，参照 Bubble Card 空调卡片做了外观优化：
 
 - **弧形边框**：大圆角 `28px`，自动跟随主题的 `--bubble-card-border-radius`
-- **整体背景色**：浅灰 `#f0f0f2`，自动跟随 `--bubble-card-background-color`
-- **白色圆形底座**：加湿器主图标与电源按钮带白色圆底和淡阴影
+- **整体背景色**：浅灰 `#e5e5e5`（与 Bubble Card 空调卡片一致），自动跟随 `--bubble-card-background-color`
+- **自动深浅色**：随 Home Assistant 主题（`hass.themes.darkMode`）或系统 `prefers-color-scheme` 切换深浅色，深色下自动调整背景、圆形底座、文字与图标颜色
+- **白色圆形底座**：加湿器主图标与电源按钮带白色圆底和淡阴影（深色下自动切为深灰底座）
 - **图标居中**：主图标与模式图标（`mdi:fan`）按 flex 精确居中，不随 HA 版本行高漂移
 
 ## 安装（HACS）
@@ -35,19 +36,19 @@ model: humidifier
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
-| `mini-humidifier-background-color` | `var(--bubble-card-background-color, #f0f0f2)` | 卡片整体背景色 |
+| `mini-humidifier-background-color` | `var(--bubble-card-background-color, #e5e5e5)`，深色 `#2c2c2e` | 卡片整体背景色 |
 | `mini-humidifier-border-radius` | `var(--bubble-card-border-radius, 28px)` | 卡片弧形圆角 |
 | `mini-humidifier-border-color` | `transparent` | 卡片边框颜色 |
 | `mini-humidifier-border-width` | `0px` | 卡片边框宽度 |
 | `mini-humidifier-box-shadow` | `none` | 卡片阴影 |
-| `mini-humidifier-control-background` | `white` | 图标与电源按钮白色底座背景 |
-| `mini-humidifier-control-shadow` | `0 2px 8px rgba(0, 0, 0, .04)` | 白色底座阴影 |
+| `mini-humidifier-control-background` | `white`，深色 `#3a3a3d` | 图标与电源按钮底座背景 |
+| `mini-humidifier-control-shadow` | `0 2px 8px rgba(0, 0, 0, .04)`，深色 `.35` | 底座阴影 |
 
-可在 HA 主题中配置，例如深色主题下：
+卡片默认自动跟随深浅色主题，无需额外配置。若要手动覆盖，可在 HA 主题中指定：
 
 ```yaml
 mini-humidifier-background-color: "#2c2c2e"
-mini-humidifier-control-background: "#3a3a3c"
+mini-humidifier-control-background: "#3a3a3d"
 ```
 
 ## 兼容性

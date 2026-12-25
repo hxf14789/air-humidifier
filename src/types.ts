@@ -20,6 +20,7 @@ export interface HassEntity {
 /** The four things the card uses out of the `hass` object it is handed. */
 export interface HomeAssistant {
   states: Record<string, HassEntity>;
+  themes?: { darkMode?: boolean } | null;
   language?: string;
   selectedLanguage?: string;
   localize: (key: string) => string;
