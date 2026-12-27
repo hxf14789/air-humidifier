@@ -188,9 +188,9 @@ const style = css`
   .entity__secondary_info {
     display: flex;
     align-items: center;
+    flex: none;
     line-height: 1;
     gap: calc(var(--mh-unit) * .1);
-    margin-top: -2px;
   }
   .entity__secondary_info ha-relative-time {
     color: #727272;
@@ -231,14 +231,18 @@ const style = css`
     flex-direction: row;
   }
   .bottom {
-    margin-top: calc(var(--mh-unit) * .075);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--mh-unit) * .2);
+    margin-top: calc(var(--mh-unit) * -.16);
   }
   .entity__info__name_wrap {
     display: flex;
     flex-direction: column;
     justify-content: center;
     margin-right: 0;
-    max-width: calc(var(--mh-unit) * 4.25);
+    max-width: calc(var(--mh-unit) * 5.5);
     /* A flex item will not shrink below its own content unless it is told it
        may, and the name is the part of this row that can afford to - it is
        already drawn with an ellipsis. Without this it holds its full width
@@ -250,6 +254,15 @@ const style = css`
   }
   .entity__info__name_wrap.full {
     max-width: 80%;
+  }
+  .entity__info__name_line {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--mh-unit) * .15);
+    min-width: 0;
+  }
+  .entity__info__name_line mh-indicators {
+    flex: none;
   }
   .--unavailable .ctl-wrap {
     margin-left: auto;
@@ -301,6 +314,7 @@ const style = css`
   mh-target-humidity {
     display: flex;
     flex: 1;
+    min-width: calc(var(--mh-unit) * 2.5);
   }
 `;
 

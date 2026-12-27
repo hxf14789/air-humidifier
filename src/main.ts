@@ -421,7 +421,6 @@ class MiniHumidifier extends LitElement {
                 </div>
                 <div class="ctl-wrap">
                   ${this.renderUnavailable()}
-                  ${this.renderTargetHumidifier()}
                   ${this.renderPower()}
                 </div>
               </div>
@@ -499,9 +498,8 @@ class MiniHumidifier extends LitElement {
 
     return html`
         <div class='bottom flex'>
-          <mh-indicators
-            .indicators=${this.indicators}>
-          </mh-indicators>
+          ${this.renderSecondaryInfo()}
+          ${this.renderTargetHumidifier()}
           ${this.renderToggleButton()}
         </div>
     `;
@@ -523,10 +521,20 @@ class MiniHumidifier extends LitElement {
 
   renderEntityName() {
     return html`
-      <div class='entity__info__name'>
-        ${this.name}
+      <div class='entity__info__name_line'>
+        <div class='entity__info__name'>
+          ${this.name}
+        </div>
+        ${this.renderIndicators()}
       </div>
-     ${this.renderSecondaryInfo()}
+    `;
+  }
+
+  renderIndicators() {
+    if (this.humidifier.isUnavailable) return '';
+
+    return html`
+      <mh-indicators .indicators=${this.indicators}></mh-indicators>
     `;
   }
 

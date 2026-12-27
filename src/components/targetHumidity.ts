@@ -1,6 +1,5 @@
 import { css, html, LitElement } from 'lit';
 import type { PropertyValues } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import define from '../utils/define';
 import type TargetHumidityObject from '../models/targetHumidity';
 
@@ -86,17 +85,23 @@ export default class HumidifierTargetHumidity extends LitElement {
     return typeof step === 'number' ? step : 1;
   }
 
+  /** Fraction of the track travelled by the thumb, used to keep the value
+      above the thumb rather than parked in the middle of the slider. */
+  get sliderRatio() {
+    const min = this.sliderMin;
+    const max = this.sliderMax;
+    const raw = Number(this.sliderValue);
+    const value = Number.isFinite(raw) ? raw : min;
+    if (max <= min) return 0;
+    return Math.min(1, Math.max(0, (value - min) / (max - min)));
+  }
+
   renderState() {
     if (this.targetHumidity.hideIndicator)
       return html`<div class="mh-target_humidifier__state"></div>`;
 
     return html`
         <div class="mh-target_humidifier__state">
-           <ha-icon
-             class='state__value_icon'
-             style=${styleMap(this.targetHumidity.iconStyle)}
-             .icon=${this.targetHumidity.icon}>
-           </ha-icon>
            <span class='state__value ellipsis'>${this.sliderValue}</span>
            <span class='state__uom ellipsis'>${this.targetHumidity.unit}</span>
         </div>
@@ -113,7 +118,9 @@ export default class HumidifierTargetHumidity extends LitElement {
     const webAwesome = usesWebAwesomeSlider();
 
     return html`
-      <div class='mh-target_humidifier --slider flex ${webAwesome ? 'wa' : 'legacy'}'>
+      <div
+        class='mh-target_humidifier --slider flex ${webAwesome ? 'wa' : 'legacy'}'
+        style=${`--mh-slider-ratio: ${this.sliderRatio};`}>
         <ha-slider
           @change=${(e: Event) => this.handleChange(e)}
           @click=${(e: Event) => e.stopPropagation()}
@@ -151,11 +158,13 @@ export default class HumidifierTargetHumidity extends LitElement {
         font-weight: var(--mh-info-font-weight);
       }
       .mh-target_humidifier.flex {
+        position: relative;
         display: flex;
         flex-direction: column-reverse;
         align-items: center;
         height: var(--mh-unit);
         width: 100%;
+        --mh-slider-inset: calc(var(--mh-unit) * .3);
       }
       .mh-target_humidifier ha-slider {
         width: 100%;
@@ -171,9 +180,13 @@ export default class HumidifierTargetHumidity extends LitElement {
         margin-top: calc(var(--mh-unit) * -.1);
       }
       /* The WebAwesome slider has no height of its own, so the row sets one and
-         centres the track inside it. */
+         centres the track inside it. Taking the state out of the flex flow
+         leaves the slider alone in the row, so its track centre lands exactly
+         on the row centre - the same horizontal line as the mode label. */
       .mh-target_humidifier.wa {
         justify-content: center;
+        /* ha-slider's own 8px padding plus roughly half a thumb. */
+        --mh-slider-inset: calc(8px + var(--mh-unit) * .2);
       }
       .mh-target_humidifier.wa ha-slider {
         flex: 0 0 auto;
@@ -185,25 +198,44 @@ export default class HumidifierTargetHumidity extends LitElement {
         justify-content: center;
         margin: 0;
       }
+      .mh-target_humidifier.wa .mh-target_humidifier__state {
+        position: absolute;
+        bottom: calc(50% + var(--mh-unit) * .18);
+        /* Absolute left resolves from the row's edge rather than from a
+           centred static position, so the same thumb offset needs half the
+           value's width subtracted directly. */
+        left: clamp(
+          0px,
+          calc(var(--mh-slider-inset)
+            + calc(100% - 2 * var(--mh-slider-inset)) * var(--mh-slider-ratio, .5)
+            - var(--mh-unit) * .27),
+          calc(100% - var(--mh-unit) * .54)
+        );
+      }
       .mh-target_humidifier__state {
         position: relative;
         display: flex;
         flex-wrap: nowrap;
         height: calc(var(--mh-unit) * .45);
-     }
-     .state__value_icon {
-        height: calc(var(--mh-unit) * .5);
-        width: calc(var(--mh-unit) * .5);
-        color: var(--mh-icon-color);
-        --mdc-icon-size: calc(var(--mh-unit) * 0.5);
-     }
+        /* Relative left percentages resolve against the slider row, so the
+           value follows the thumb on paper-slider, MdSlider and WebAwesome
+           alike without altering the flex layout; clamp keeps it in bounds. */
+        left: clamp(
+          calc(var(--mh-unit) * .45 - 50%),
+          calc(var(--mh-slider-inset)
+            + calc(100% - 2 * var(--mh-slider-inset)) * var(--mh-slider-ratio, .5)
+            - 50%),
+          calc(50% - var(--mh-unit) * .45)
+        );
+        pointer-events: none;
+      }
      .state__value {
-        font-size: calc(var(--mh-unit) * .35);
+        font-size: calc(var(--mh-unit) * .27);
         line-height: calc(var(--mh-unit) * .475);
         margin: 0px 1px;
      }
      .state__uom {
-        font-size: calc(var(--mh-unit) * .275);
+        font-size: calc(var(--mh-unit) * .22);
         line-height: calc(var(--mh-unit) * .55);
         height: calc(var(--mh-unit) * .475);
         opacity: 0.8;
